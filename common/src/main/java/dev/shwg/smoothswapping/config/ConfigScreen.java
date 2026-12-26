@@ -86,8 +86,8 @@ public class ConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(context, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor context) {
+        super.extractRenderState(context);
         context.centeredText(font, title, this.width / 2, 10, 0xFFFFFFFF);
         config.setCurvePoints(catmullRomWidget.getPoints());
     }
