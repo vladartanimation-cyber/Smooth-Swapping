@@ -12,6 +12,7 @@ import dev.shwg.smoothswapping.swaps.ItemToCursorInventorySwap;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.LivingEntity;
@@ -59,7 +60,7 @@ public abstract class GuiGraphicsExtractorMixin {
         try {
             smooth_Swapping$isRendering = true;
 
-            if (smooth_Swapping$isHotbar() && !(minecraft.gui.screen() instanceof ConfigScreen)) return;
+            if (!(minecraft.gui.screen() instanceof AbstractContainerScreen) && !(minecraft.gui.screen() instanceof ConfigScreen)) return;
             if (((ItemStackAccessor) (Object) stack).smooth_Swapping$isSwapStack()) return;
 
             smooth_Swapping$doSwap(stack, x, y, cbi);
@@ -189,7 +190,7 @@ public abstract class GuiGraphicsExtractorMixin {
 
     @Inject(method = "itemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V", at = @At("HEAD"), cancellable = true)
     public void onDrawItemInSlot(Font textRenderer, ItemStack stack, int x, int y, String countOverride, CallbackInfo cbi) {
-        if (smooth_Swapping$isHotbar() && !(minecraft.gui.screen() instanceof ConfigScreen)) return;
+        if (!(minecraft.gui.screen() instanceof AbstractContainerScreen) && !(minecraft.gui.screen() instanceof ConfigScreen)) return;
 
         if (((ItemStackAccessor) (Object) stack).smooth_Swapping$isSwapStack()) return;
 
@@ -256,10 +257,4 @@ public abstract class GuiGraphicsExtractorMixin {
         }
     }
 
-
-    @Unique
-    private boolean smooth_Swapping$isHotbar() {
-        float xOffset = pose.m20();
-        return Math.round(xOffset) <= 0;
-    }
 }
