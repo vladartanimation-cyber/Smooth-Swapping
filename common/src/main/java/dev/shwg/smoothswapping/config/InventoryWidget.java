@@ -85,7 +85,7 @@ public class InventoryWidget extends AbstractWidget {
             trimmedName = FormattedText.composite(textRenderer.substrByWidth(title, maxNameWidth - textRenderer.width(CommonComponents.ELLIPSIS)), CommonComponents.ELLIPSIS);
         }
 
-        context.text(textRenderer, trimmedName.getString(), this.getX() + 8, this.getY() + 6, 4210752, false);
+        context.text(textRenderer, trimmedName.getString(maxNameWidth), this.getX() + 8, this.getY() + 6, 4210752, false);
 
         for (Slot slot : this.slots) {
             if (isPointOverSlot(slot, mouseX, mouseY) && slot.isActive()) {
