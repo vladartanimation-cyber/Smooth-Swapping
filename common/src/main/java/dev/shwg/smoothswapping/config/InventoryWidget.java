@@ -8,7 +8,7 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
@@ -48,7 +48,7 @@ public class InventoryWidget extends AbstractWidget {
         inventory = new SimpleContainer(columns * rows);
         for (int row = 0; row < rows; row++) {
             for (int column = 0; column < columns; column++) {
-                Slot slot = new Slot(inventory, slots.size(), x + 1 + borderWidth + column * slotHeight, y + 1 + borderWidthTop + row * slotHeight + (row == rows - 1 ? splitterHeight : 0));
+                Slot slot = new Slot(inventory, slots.size(), x + 1 + borderWidth + column * slotHeight, y + 1 + borderWidthTop + row * slotHeight + (row == rows - 1 ? splitterHeight : 0), Slot.Section.CONTAINER);
                 slot.setByPlayer(ItemStack.EMPTY);
                 slots.add(slot);
             }
@@ -58,21 +58,23 @@ public class InventoryWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
 
         //Render Border
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY(), 0, 0, borderWidth, height - borderWidth, 256, 256); //left border
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX(), this.getY() + height - borderWidth, 0, textureHeight - borderWidth, borderWidth, borderWidth, 256, 256); //bottom left corner
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX() + borderWidth, this.getY(), borderWidth, 0, width - 2 * borderWidth, borderWidthTop, 256, 256); //top border
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX() + width - borderWidth, this.getY(), textureWidth - borderWidth, 0, borderWidth, height - borderWidth, 256, 256); //right border
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX() + width - borderWidth, this.getY() + height - borderWidth, textureWidth - borderWidth, textureHeight - borderWidth, borderWidth, borderWidth, 256, 256); //bottom right corner
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX() + borderWidth, this.getY() + height - borderWidth, borderWidth, textureHeight - borderWidth, width - 2 * borderWidth, borderWidth, 256, 256); //bottom border
-        context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX() + borderWidth, this.getY() + borderWidthTop + (rows - 1) * slotHeight, borderWidth, 125, width - 2 * borderWidth, splitterHeight, 256, 256); //splitter
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX(), this.getY(), 0, 0, borderWidth, height - borderWidth, 256, 256); //left border
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX(), this.getY() + height - borderWidth, 0, textureHeight - borderWidth, borderWidth, borderWidth, 256, 256); //bottom left corner
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX() + borderWidth, this.getY(), borderWidth, 0, width - 2 * borderWidth, borderWidthTop, 256, 256); //top border
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX() + width - borderWidth, this.getY(), textureWidth - borderWidth, 0, borderWidth, height - borderWidth, 256, 256); //right border
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX() + width - borderWidth, this.getY() + height - borderWidth, textureWidth - borderWidth, textureHeight - borderWidth, borderWidth, borderWidth, 256, 256); //bottom right corner
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX() + borderWidth, this.getY() + height - borderWidth, borderWidth, textureHeight - borderWidth, width - 2 * borderWidth, borderWidth, 256, 256); //bottom border
+        context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX() + borderWidth, this.getY() + borderWidthTop + (rows - 1) * slotHeight, borderWidth, 125, width - 2 * borderWidth, splitterHeight, 256, 256); //splitter
 
         //Render slots texture
         for (int row = 0; row < rows; row++) {
             for (int column = 0; column < columns; column++) {
-                context.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, this.getX() + borderWidth + column * slotHeight, this.getY() + borderWidthTop + row * slotHeight + (row == rows - 1 ? splitterHeight : 0), borderWidth, borderWidthTop, slotHeight, slotHeight, 256, 256);
+                context.blit(GuiPipeline.TEXTURED, TEXTURE, this.getX() + borderWidth + column * slotHeight, this.getY() + borderWidthTop + row * slotHeight + (row == rows - 1 ? splitterHeight : 0), borderWidth, borderWidthTop, slotHeight, slotHeight, 256, 256);
             }
         }
 
@@ -89,7 +91,7 @@ public class InventoryWidget extends AbstractWidget {
             if (isPointOverSlot(slot, mouseX, mouseY) && slot.isActive()) {
                 this.focusedSlot = slot;
                 if (this.focusedSlot != null && this.focusedSlot.isHighlightable()) {
-                    context.blitSprite(RenderPipelines.GUI_TEXTURED, SLOT_HIGHLIGHT_BACK_TEXTURE, this.focusedSlot.x - 4, this.focusedSlot.y - 4, 24, 24);
+                    context.blitSprite(GuiPipeline.TEXTURED, SLOT_HIGHLIGHT_BACK_TEXTURE, this.focusedSlot.x - 4, this.focusedSlot.y - 4, 24, 24);
                 }
             }
 
