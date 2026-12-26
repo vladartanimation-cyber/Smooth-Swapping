@@ -1,9 +1,24 @@
+// Load the Architectury Gradle plugin from its implementation artifact directly.
+// The separate plugin marker has been intermittently unavailable from the plugin repositories.
+buildscript {
+    repositories {
+        maven { url = "https://maven.shedaniel.me/" }
+        maven { url = "https://maven.architectury.dev/" }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath "me.shedaniel:architectury-plugin:3.5.170"
+    }
+}
+
 plugins {
     id 'dev.architectury.loom-no-remap' version '1.17-SNAPSHOT' apply false
-    id "architectury-plugin" version "3.5-SNAPSHOT"
     id 'com.gradleup.shadow' version '9.4.+' apply false
     id "me.shedaniel.unified-publishing" version "0.1.+" apply false
 }
+
+apply plugin: 'architectury-plugin'
 
 architectury {
     minecraft = project.minecraft_version
