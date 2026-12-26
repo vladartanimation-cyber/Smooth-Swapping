@@ -48,7 +48,9 @@ public class CatmullRomWidget extends AbstractWidget {
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta) {
+    public void extractWidgetRenderState(GuiGraphicsExtractor context) {
+        int mouseX = context.mouseX();
+        int mouseY = context.mouseY();
 
         //workaround because overriding mouseMoved doesn't work
         //hide tooltip when mouse is moved again
