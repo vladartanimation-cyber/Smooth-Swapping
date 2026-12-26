@@ -41,9 +41,9 @@ public abstract class AbstractRecipeBookScreenMixin<T extends RecipeBookMenu> ex
     }
 
     @Inject(method = "extractRenderState", at = @At("HEAD"))
-    public void onRender(GuiGraphicsExtractor context, int mouseX, int mouseY, float delta, CallbackInfo ci) {
+    public void onRender(GuiGraphicsExtractor context, CallbackInfo ci) {
         try {
-            smooth_Swapping$doRender(mouseX, mouseY);
+            smooth_Swapping$doRender(context.mouseX(), context.mouseY());
         } catch (Exception e) {
             SwapUtil.reset();
         }
